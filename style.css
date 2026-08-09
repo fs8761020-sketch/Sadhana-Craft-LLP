@@ -1,0 +1,623 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #090909;
+    color: #f5f5f5;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(212,175,55,.12), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(212,175,55,.08), transparent 30%);
+    pointer-events: none;
+    z-index: -2;
+}
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .12;
+    background-image:
+        radial-gradient(circle, #d4af37 1px, transparent 1px);
+    background-size: 45px 45px;
+    animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-200px);
+    }
+}
+
+
+/* =========================
+   LOADER
+========================= */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #070707;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: loaderHide 1s ease 3s forwards;
+}
+
+.loader-logo img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 50%;
+    animation: logoPulse 2s infinite alternate;
+}
+
+#loader h1 {
+    margin-top: 25px;
+    color: #d4af37;
+    font-size: 30px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+#loader p {
+    margin-top: 8px;
+    color: #ddd;
+    font-size: 17px;
+}
+
+#loader span {
+    margin-top: 25px;
+    color: #888;
+    font-size: 13px;
+    animation: blink 1s infinite;
+}
+
+@keyframes logoPulse {
+    from {
+        transform: scale(.9);
+        box-shadow: 0 0 10px rgba(212,175,55,.3);
+    }
+
+    to {
+        transform: scale(1.05);
+        box-shadow: 0 0 35px rgba(212,175,55,.8);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: .3;
+    }
+}
+
+@keyframes loaderHide {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+    padding: 70px 20px 40px;
+}
+
+.main-logo {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+    padding: 6px;
+    box-shadow:
+        0 0 20px rgba(212,175,55,.4);
+    animation: heroLogo 4s ease-in-out infinite;
+}
+
+@keyframes heroLogo {
+    50% {
+        transform: translateY(-10px);
+        box-shadow:
+            0 0 40px rgba(212,175,55,.7);
+    }
+}
+
+.small-title {
+    margin-top: 25px;
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    margin-top: 12px;
+    font-size: clamp(32px, 6vw, 58px);
+    letter-spacing: 3px;
+    color: #fff;
+}
+
+.tagline {
+    margin-top: 12px;
+    color: #aaa;
+    font-size: 17px;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0 70px;
+}
+
+.action-buttons a {
+    text-decoration: none;
+    text-align: center;
+    color: #fff;
+    padding: 15px 10px;
+    border: 1px solid rgba(212,175,55,.35);
+    border-radius: 14px;
+    background: rgba(255,255,255,.04);
+    backdrop-filter: blur(10px);
+    transition: .35s;
+}
+
+.action-buttons a:hover {
+    background: #d4af37;
+    color: #080808;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(212,175,55,.25);
+}
+
+
+/* =========================
+   WELCOME
+========================= */
+
+.welcome {
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid rgba(212,175,55,.2);
+    border-bottom: 1px solid rgba(212,175,55,.2);
+}
+
+.section-label {
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.welcome h2 {
+    margin: 12px 0;
+    font-size: 36px;
+}
+
+.welcome p:last-child {
+    color: #aaa;
+}
+
+
+/* =========================
+   SECTION HEADING
+========================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.section-heading h2 {
+    margin-top: 10px;
+    font-size: 34px;
+}
+
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.products {
+    padding: 80px 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: #111;
+    border: 1px solid rgba(212,175,55,.2);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    border-color: #d4af37;
+    box-shadow: 0 15px 40px rgba(212,175,55,.15);
+}
+
+.product-image {
+    height: 260px;
+    overflow: hidden;
+    background: #181818;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-info h3 {
+    font-size: 20px;
+}
+
+.product-info p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.product-info button {
+    margin-top: 18px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #d4af37;
+    color: #080808;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.product-info button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(212,175,55,.5);
+}
+
+
+/* =========================
+   OFFER
+========================= */
+
+.offer {
+    text-align: center;
+    padding: 45px 25px;
+    margin: 20px 0 70px;
+    border-radius: 25px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(212,175,55,.18),
+            rgba(255,255,255,.03)
+        );
+    border: 1px solid rgba(212,175,55,.4);
+}
+
+.offer span {
+    color: #d4af37;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.offer h2 {
+    margin: 12px 0;
+    font-size: 30px;
+}
+
+.offer p {
+    color: #aaa;
+}
+
+.offer a {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 25px;
+    background: #d4af37;
+    color: #080808;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.offer a:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.about > p {
+    max-width: 800px;
+    margin: 18px auto;
+    color: #aaa;
+    line-height: 1.9;
+}
+
+
+/* =========================
+   BUSINESS BOXES
+========================= */
+
+.business {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 40px 0 80px;
+}
+
+.business-box {
+    padding: 30px;
+    background: #111;
+    border: 1px solid rgba(212,175,55,.15);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.business-box span {
+    color: #d4af37;
+    font-size: 13px;
+}
+
+.business-box h3 {
+    margin: 12px 0;
+}
+
+.business-box p {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    text-align: center;
+    padding: 70px 20px;
+    border-top: 1px solid rgba(212,175,55,.2);
+}
+
+.contact-details {
+    margin: 30px auto;
+    max-width: 500px;
+}
+
+.contact-details p {
+    padding: 13px;
+    margin: 8px 0;
+    background: #111;
+    border-radius: 12px;
+    color: #ccc;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.contact-button:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 45px 20px;
+    border-top: 1px solid rgba(212,175,55,.25);
+}
+
+footer h2 {
+    color: #d4af37;
+    letter-spacing: 2px;
+}
+
+footer p {
+    margin-top: 8px;
+    color: #888;
+}
+
+footer .copyright {
+    margin-top: 25px;
+    font-size: 12px;
+}
+
+
+/* =========================
+   FLOATING WHATSAPP
+========================= */
+
+.floating-whatsapp {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 28px;
+    z-index: 1000;
+    box-shadow: 0 0 25px rgba(37,211,102,.4);
+    animation: whatsappFloat 2s infinite;
+}
+
+@keyframes whatsappFloat {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* =========================
+   TOP BUTTON
+========================= */
+
+#topBtn {
+    display: none;
+    position: fixed;
+    right: 25px;
+    bottom: 100px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    background: #111;
+    color: #d4af37;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .main {
+        padding: 15px;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    .main-logo {
+        width: 115px;
+        height: 115px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+        letter-spacing: 1px;
+    }
+
+    .action-buttons {
+        grid-template-columns: repeat(2, 1fr);
+        margin-bottom: 45px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 250px;
+    }
+
+    .business {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h2 {
+        font-size: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    #loader h1 {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    .floating-whatsapp {
+        right: 18px;
+        bottom: 18px;
+    }
+
+}
